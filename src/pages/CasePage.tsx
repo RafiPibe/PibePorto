@@ -24,6 +24,7 @@ export default function CasePage() {
       <figcaption><h3>{title}</h3><p>{text}</p></figcaption>
     </figure>
   ));
+  const game = p.group === "game" && p.link; // games get a play button instead of a Visit row
   const List = p.steps ? "ol" : "ul";
 
   return (
@@ -31,10 +32,10 @@ export default function CasePage() {
       <TopNav />
       <main key={p.id} style={colours(p)}>
         <header className="intro wrap">
-          <div><h1>{p.name}</h1><p className="line">{p.line}</p></div>
+          <div><h1>{p.name}</h1><p className="line">{p.line}</p>{game && <a className="btn" href={game[1]}>{game[0]}</a>}</div>
           <dl className="facts">
             {Object.entries({ ...p.facts, Year: p.year }).flatMap(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + v}>{v}</dd>])}
-            {p.link && <><dt>Visit</dt><dd><a href={p.link[1]}>{p.link[0]}</a></dd></>}
+            {p.link && !game && <><dt>Visit</dt><dd><a href={p.link[1]}>{p.link[0]}</a></dd></>}
           </dl>
         </header>
         <div className="wrap">

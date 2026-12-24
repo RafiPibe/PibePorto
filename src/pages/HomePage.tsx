@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import PhotoStrip from "../components/PhotoStrip";
 import Timeline from "../components/Timeline";
 import { Footer, Icon, Mark, Stage } from "../components/ui";
+import type { Project } from "../data/projects";
 import { colours, pathOf, PROJECTS } from "../data/projects";
 import { EMAIL, photo } from "../lib";
 import "./home.css";
@@ -14,6 +15,7 @@ const art = (file: string) => `/img/g-${file}.webp`;
 
 const WORK = ["avocain", "kenangan", "docs-repo"].map((id) => PROJECTS.find((p) => p.id === id)!);
 const STUDY = PROJECTS.filter((p) => p.group === "study");
+const GAMES = PROJECTS.filter((p) => p.group === "game");
 const LOGOS = ["ApparentlyAR", "StudyBuds", "Vertiblu", "Sensory Drift", "curlyff", "LingoLink", "YayPlants", "Pibe"];
 const GRAPHICS = [
   ["Biscoff-Poster", "Biscoff poster"], ["gura", "Gawr Gura"], ["kokoronatsume", "Kokoro Natsume"], ["lisaimai", "Lisa Imai"],
@@ -36,6 +38,20 @@ function Track({ images }: { images: string[] }) {
     <span className="track" style={{ "--n": images.length } as CSSProperties}>
       {[...images, ...images].map((src, i) => <img key={i} src={src} alt="" />)}
     </span>
+  );
+}
+
+function Card({ project: p, note }: { project: Project; note: string }) {
+  return (
+    <Link className="job" to={pathOf(p)}>
+      <span className="thumb tilt bleed" data-px>
+        <img src={`/img/${p.thumb}.webp`} alt="" />
+        <span className="over"><b>View — {p.name}</b><span>{p.hover}</span></span>
+      </span>
+      <h3>{p.name}</h3>
+      <p className="touch">{p.hover}</p>
+      <p>{note}</p>
+    </Link>
   );
 }
 
@@ -102,7 +118,7 @@ export default function HomePage() {
         <a className="bar b4" href="#logos" aria-label="Logos and graphics"><Track images={[logo("StudyBuds"), art("scenery"), logo("Vertiblu"), art("Biscoff-Poster"), logo("curlyff")]} /></a>
         <div className="name">
           <nav className="links" aria-label="Main">
-            <a href="#work">IT work</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#journey">Journey</a><a href="#videos">Videos</a><a href={CV}>CV</a><a href="#contact">Contact</a>
+            <a href="#work">IT work</a><a href="#projects">Projects</a><a href="#games">Games</a><a href="#photos">Photos</a><a href="#journey">Journey</a><a href="#videos">Videos</a><a href={CV}>CV</a><a href="#contact">Contact</a>
           </nav>
           <h1>Faraihan Rafi Adityawarman</h1>
         </div>
@@ -116,23 +132,18 @@ export default function HomePage() {
         <section id="work" className="wrap">
           <div className="head"><h2>IT-related work</h2><p>An internship in Jakarta, then eight months with a non-profit</p></div>
           <div className="jobs">
-            {WORK.map((p) => (
-              <Link key={p.id} className="job" to={pathOf(p)}>
-                <span className="thumb tilt bleed" data-px>
-                  <img src={`/img/${p.thumb}.webp`} alt="" />
-                  <span className="over"><b>View — {p.name}</b><span>{p.hover}</span></span>
-                </span>
-                <h3>{p.name}</h3>
-                <p className="touch">{p.hover}</p>
-                <p>{p.facts.Role}, {p.facts.Timeline.split(",")[0]}</p>
-              </Link>
-            ))}
+            {WORK.map((p) => <Card key={p.id} project={p} note={`${p.facts.Role}, ${p.facts.Timeline.split(",")[0]}`} />)}
           </div>
         </section>
 
         <section id="projects" className="wrap">
           <div className="head"><h2>Study and side projects</h2><p>Pick a bar to look inside</p></div>
           <ProjectBars />
+        </section>
+
+        <section id="games" className="wrap">
+          <div className="head"><h2>Games</h2><p>All of them run in your browser</p></div>
+          <div className="jobs games">{GAMES.map((p) => <Card key={p.id} project={p} note={p.facts.Type} />)}</div>
         </section>
 
         <section id="photos">
