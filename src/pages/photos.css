@@ -1,0 +1,9 @@
+/* Everything is nested so the pages cannot style each other. */
+.pg-photos{
+header{padding-top:clamp(32px,5vw,72px);padding-bottom:48px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+h1{max-width:9.5em;font-size:clamp(44px,6.4vw,104px);line-height:.94;letter-spacing:-.03em}header p{max-width:25em;color:var(--soft)}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.row+.row.new{margin-top:48px}
+.row button{flex:var(--r) 1 0;min-width:0;aspect-ratio:var(--r);padding:0;border:0;background:var(--raise);cursor:zoom-in;border-radius:8px;overflow:hidden}
+@media(max-width:760px){.row{flex-wrap:wrap}.row button{flex-basis:40%}}
+}

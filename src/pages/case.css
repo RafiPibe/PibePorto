@@ -1,0 +1,40 @@
+/* Everything is nested so the pages cannot style each other. */
+.pg-case{
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px);padding-top:clamp(32px,5vw,72px);padding-bottom:48px;align-items:end}
+h1{font-size:clamp(44px,6.4vw,104px);line-height:1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.line{margin-top:24px;font-size:clamp(20px,1.9vw,28px);line-height:1.3;max-width:24em;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:96px 1fr;gap:12px 24px}
+.facts dt{color:var(--soft)}
+.big{height:clamp(280px,48vw,720px)}
+.big .stage.phone img{flex-basis:300px}
+.why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(32px,6vw,96px);padding-top:var(--gap)}
+.why h2,.out h2{font-size:clamp(28px,2.6vw,36px);margin-bottom:20px}
+.why p{font-size:22px;line-height:32px;max-width:32em}
+.why ul{padding:0;list-style:none;display:grid;gap:12px}
+.why li{padding-left:20px;position:relative}
+.why li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:16px;border-radius:2px;background:var(--teal)}
+.walk{padding-top:var(--gap)}
+.walk>h2{margin-bottom:48px}
+.webs{display:grid;gap:80px}
+.webs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 40px;align-items:start}
+.webs figcaption{position:sticky;top:32px}
+.shot{cursor:zoom-in}
+.webs .shot{background:var(--f);border-radius:16px;padding:clamp(16px,3vw,40px)}
+.webs img{border-radius:8px;height:auto}
+.webs .tall{padding-left:20%;padding-right:20%}
+.webs .tall img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+figcaption p{margin-top:8px;color:var(--soft);max-width:30em}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px;padding:0;list-style:none}
+.phones .shot{display:block;background:var(--f);border-radius:16px;padding:40px 18% 0;height:clamp(420px,44vw,620px);overflow:hidden}
+.phones img{height:auto;border-radius:20px 20px 0 0}
+.phones figcaption{margin-top:20px}
+.out{margin-top:var(--gap)}
+.out p{font-size:clamp(24px,2.6vw,36px);line-height:1.3;max-width:26em;text-wrap:pretty}
+.next{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:var(--gap) var(--pad) 0;height:clamp(120px,14vw,200px);border-radius:999px;background:var(--f);color:var(--i);text-decoration:none;padding-left:clamp(32px,5vw,80px);overflow:hidden}
+.next span{font-size:clamp(28px,4.6vw,64px);line-height:1;font-weight:600;letter-spacing:-.02em}
+.next small{display:block;font-size:18px;line-height:28px;font-weight:400;letter-spacing:0}
+.next img{width:min(38%,520px);height:auto;align-self:flex-start;margin:24px 80px 0 0;border-radius:12px}
+.next.ph img{width:min(24%,220px)}
+.next:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}.next:hover small{text-decoration:none}
+@media(max-width:760px){.intro,.why,.webs figure,.phones{grid-template-columns:minmax(0,1fr)}.webs{gap:56px}.webs figcaption{position:static}.phones .shot{height:auto;padding:32px 20% 0;max-height:480px}.webs .tall{padding-left:12%;padding-right:12%}.next img{margin-right:40px}}
+}
