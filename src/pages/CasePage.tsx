@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Footer, Stage, TopNav } from "../components/ui";
 import { colours, pathOf, PROJECTS } from "../data/projects";
+import GamePage from "./GamePage";
 import "./case.css";
 
 export default function CasePage() {
@@ -14,6 +15,7 @@ export default function CasePage() {
   }, [p]);
 
   if (!p) return <Navigate to="/#work" replace />;
+  if (p.room) return <GamePage project={p} />;
 
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const figures = p.screens.map(([src, title, text]) => (

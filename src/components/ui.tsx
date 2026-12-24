@@ -9,6 +9,7 @@ const ICONS = {
   play: "M6 4v16l14-8z",
   pause: "M8 5v14M16 5v14",
   close: "M18 6 6 18M6 6l12 12",
+  out: "M7 7h10v10M7 17 17 7",
 };
 
 export function Icon({ name }: { name: keyof typeof ICONS }) {
