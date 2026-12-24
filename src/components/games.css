@@ -1,0 +1,71 @@
+/* Ported from the Pibe Gamehub (style.css there). */
+.piece{--tilt:2deg;--d:0px;position:relative;text-decoration:none}
+.pieces .piece img{height:auto;transform:rotate(var(--tilt));filter:drop-shadow(0 2px 2px rgb(0 0 0/var(--s1,.25))) drop-shadow(0 16px 20px rgb(0 0 0/var(--s2,.22)));transition:transform .18s var(--ease)}
+.pieces .piece:hover img,.table .lifted img{transform:rotate(var(--tilt)) translateY(-6px)}
+.piece span,.peek .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:20px}
+.piece b,.peek b{font-size:20px;font-weight:600}
+.piece small,.peek small{font-size:16px;color:var(--soft)}.piece small::first-letter{text-transform:uppercase}
+
+.gametable,.table{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));align-items:start}
+.table{grid-column:1/-1;margin-top:16px}
+.say-play{grid-column:1/23}
+.say-play p{margin:24px 0;max-width:24em;color:var(--soft)}
+.peek{grid-column:24/-1;text-decoration:none}
+.peek .screen{display:block;position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--raise);view-transition-name:cover} /* grows into the big picture on the game's page */
+.peek .screen img{position:absolute;inset:0;opacity:0;transition:opacity .4s var(--ease),translate .18s ease-out}
+.peek .screen img.on{opacity:1}
+.peek .cap{margin-top:12px}
+
+/* where each piece lies */
+.table{
+ [data-id=floww]{--tilt:-3deg;grid-column:1/7;margin-top:12px}
+ [data-id=tactica]{grid-column:8/15;margin-top:24px}
+ [data-id=heat-streak]{--tilt:-2deg;grid-column:16/26;margin-top:76px}
+ [data-id=chalked]{--tilt:3deg;grid-column:27/33}
+ [data-id=d20campaign]{--tilt:0deg;grid-column:35/41;margin-top:48px}
+ .piece{grid-row:1}
+}
+.roll{display:none;position:absolute;left:-12.03%;top:0;width:125.31%;margin-top:-8.52%;aspect-ratio:1;background:0 0/2000% 100% no-repeat;filter:drop-shadow(0 16px 20px rgb(0 0 0/.22));pointer-events:none} /* frames have more room around the die than the still picture */
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ /* --x and --y run from -1 to 1 across the piece, see startParallax */
+ .table .piece:hover img{transform:perspective(700px) translateY(-10px) rotateX(calc(var(--y)*-14deg)) rotateY(calc(var(--x)*14deg)) rotate(calc(var(--tilt)*-.5))}
+ /* the poster hangs from its tape */
+ .table [data-id=chalked] img{transform-origin:50% 3%}
+ .table [data-id=chalked][data-moving] img{animation:swing 1s ease-out}
+ /* the die rolls: a strip of frames plays over the still picture, then lands back on it */
+ .table [data-moving]:has(.roll) img{animation:hide 1s}
+ .table [data-moving] .roll{display:block;animation:roll 1s steps(20,jump-none),hop 1s}
+}
+@keyframes swing{0%,100%{rotate:0deg}18%{rotate:-9deg}40%{rotate:6deg}62%{rotate:-3.5deg}82%{rotate:1.5deg}}
+@keyframes roll{to{background-position:100% 0}}
+@keyframes hide{0%,99.9%{opacity:0}}
+@keyframes hop{0%{translate:0 0;animation-timing-function:ease-out}30%{translate:0 -36px;animation-timing-function:ease-in}60%{translate:0 0;animation-timing-function:ease-out}75%{translate:0 -10px;animation-timing-function:ease-in}90%,100%{translate:0 -10px}}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--ease)}
+
+/* the row at the bottom of a game's page */
+.row{--s1:.5;--s2:.35;position:relative;z-index:2;flex:none;height:128px;padding:0 var(--pad);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--room);border-top:1px solid var(--line)}
+.row .piece{--tilt:0deg;display:flex;align-items:center;gap:12px;color:var(--soft)}
+.row .piece img{width:auto;max-width:80px;max-height:88px}
+.row .piece span{margin:0;display:block}
+.row .piece b{display:block;font-size:18px;line-height:24px}
+.row .piece small{display:block;line-height:20px;color:inherit}
+.row .piece:hover,.row .piece[aria-current]{color:var(--ink)}
+.row .piece[aria-current] img{transform:translateY(-32px) scale(1.1)}
+.row .piece[aria-current]::before{content:"";position:absolute;inset:-2px 24px auto 0;height:3px;background:var(--ink)}
+@media(max-width:1200px){.row .piece img{max-width:64px}.row .piece b{font-size:16px}}
+
+@media(max-width:860px){
+ .gametable{display:block}
+ .peek{display:block;margin-top:32px}
+ .table{grid-template-columns:1fr 1fr;gap:36px 28px;align-items:end}
+ .table .piece[data-id]{grid-area:auto;margin:0}
+ .table .piece[data-id=heat-streak]{grid-column:1/-1}
+ .table :is([data-id=floww],[data-id=chalked]){order:-1}.table :is([data-id=tactica],[data-id=d20campaign]){order:1}
+ .table .piece span{margin-top:16px}
+ .row{position:sticky;bottom:0;height:104px;grid-auto-columns:max-content;gap:20px;align-items:center;overflow-x:auto;scrollbar-width:none}
+ .row .piece{display:block;text-align:center}
+ .row .piece img{max-width:72px;height:56px;object-fit:contain;margin:auto}
+ .row .piece b{margin-top:4px;font-size:14px;line-height:20px}.row .piece small{display:none}
+ .row .piece[aria-current] img{transform:none}.row .piece[aria-current]::before{inset:-10px 0 auto}
+}

@@ -22,8 +22,6 @@ section{padding-top:var(--gap)}
 .job{text-decoration:none;display:block}
 .thumb{display:block;position:relative;overflow:hidden;border-radius:24px;aspect-ratio:4/3}
 .job:last-child{grid-column:1/-1}.job:last-child .thumb{aspect-ratio:21/9}
-.games{grid-template-columns:repeat(3,1fr)}
-.games .job:last-child{grid-column:auto}.games .job .thumb,.games .job:last-child .thumb{aspect-ratio:16/10}
 .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;color:#fff;background:#161616a6;backdrop-filter:blur(16px);opacity:0;transition:opacity .3s var(--ease)}
 .over b{background:#fff;color:var(--ink);border-radius:999px;padding:14px 28px;font-weight:500;font-size:20px;line-height:24px}
 .over span{max-width:24em}
@@ -101,7 +99,6 @@ h2+.arts,.sub{margin-top:64px}.sub{font-size:28px;line-height:32px;margin-bottom
  .name{grid-area:1/1/2/5;gap:32px;padding-bottom:28px}.name .links{justify-content:flex-start}h1{font-size:14.6vw}
  .b1{grid-area:2/1/6/2}.b2{grid-area:2/2/3/3}.b3{grid-area:4/3/6/4}.b4{grid-area:5/4/6/5}.intro{grid-area:6/1/7/5;margin-top:28px}
  .jobs{grid-template-columns:minmax(0,1fr);gap:40px}.job:last-child .thumb{aspect-ratio:4/3}
- .games{grid-template-columns:minmax(0,1fr)}
  .bars{flex-direction:column;height:auto;gap:8px}.p,.p button{border-radius:32px}.p,.p.open{flex:none;height:64px}.p.open{height:460px}
  .p button span{writing-mode:horizontal-tb;transform:none;left:24px;bottom:18px;font-size:20px}
  .panel{width:100%}.panel .txt{flex-direction:column;align-items:flex-start;padding:20px 24px 24px}

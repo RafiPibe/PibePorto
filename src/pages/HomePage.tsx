@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { GameTable } from "../components/Games";
 import PhotoStrip from "../components/PhotoStrip";
 import Timeline from "../components/Timeline";
 import { Footer, Icon, Mark, Stage } from "../components/ui";
@@ -15,7 +16,6 @@ const art = (file: string) => `/img/g-${file}.webp`;
 
 const WORK = ["avocain", "kenangan", "docs-repo"].map((id) => PROJECTS.find((p) => p.id === id)!);
 const STUDY = PROJECTS.filter((p) => p.group === "study");
-const GAMES = PROJECTS.filter((p) => p.group === "game");
 const LOGOS = ["ApparentlyAR", "StudyBuds", "Vertiblu", "Sensory Drift", "curlyff", "LingoLink", "YayPlants", "Pibe"];
 const GRAPHICS = [
   ["Biscoff-Poster", "Biscoff poster"], ["gura", "Gawr Gura"], ["kokoronatsume", "Kokoro Natsume"], ["lisaimai", "Lisa Imai"],
@@ -142,8 +142,7 @@ export default function HomePage() {
         </section>
 
         <section id="games" className="wrap">
-          <div className="head"><h2>Games</h2><p>All of them run in your browser</p></div>
-          <div className="jobs games">{GAMES.map((p) => <Card key={p.id} project={p} note={p.facts.Type} />)}</div>
+          <GameTable />
         </section>
 
         <section id="photos">
