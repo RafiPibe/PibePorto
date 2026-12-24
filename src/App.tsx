@@ -1,74 +1,40 @@
 import { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import HeroSection from "./sections/HeroSection";
-import SelectedWorks from "./sections/SelectedWorks";
-import Journal from "./sections/Journal";
-import Explorations from "./sections/Explorations";
-import Stats from "./sections/Stats";
-import ContactFooter from "./sections/ContactFooter";
-import KenanganPage from "./pages/works/KenanganPage";
-import DocsRepoPage from "./pages/works/DocsRepoPage";
-import AvocainPage from "./pages/works/AvocainPage";
-import YayPlantsPage from "./pages/projects/YayPlantsPage";
-import AccommodationXPage from "./pages/projects/AccommodationXPage";
-import LingoLinkPage from "./pages/projects/LingoLinkPage";
-import BCARevampPage from "./pages/projects/BCARevampPage";
-import CreativePage from "./pages/photography/CreativePage";
-import PhotoPage from "./pages/photography/PhotoPage";
-import LinksPage from "./pages/LinksPage";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import Lightbox from "./components/Lightbox";
+import { startParallax } from "./lib";
+import CasePage from "./pages/CasePage";
+import HomePage from "./pages/HomePage";
+import PhotosPage from "./pages/PhotosPage";
 
-function HomePage() {
-  return (
-    <main>
-      <HeroSection />
-      <SelectedWorks />
-      <Journal />
-      <Explorations />
-      <Stats />
-      <ContactFooter />
-    </main>
-  );
-}
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
+function Site() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    else if (type !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+    // only when the page changes: links inside a page scroll by themselves
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
-  return null;
-}
+  useEffect(startParallax, []);
 
-function App() {
   return (
     <>
-      <ScrollToTop />
-      <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/work/kenangan" element={<KenanganPage />} />
-        <Route path="/work/docs-repo" element={<DocsRepoPage />} />
-        <Route path="/work/avocain" element={<AvocainPage />} />
-        <Route path="/project/yay-plants" element={<YayPlantsPage />} />
-        <Route path="/project/accommodationx" element={<AccommodationXPage />} />
-        <Route path="/project/lingolink" element={<LingoLinkPage />} />
-        <Route path="/project/bca-revamp" element={<BCARevampPage />} />
-        <Route path="/creative" element={<CreativePage />} />
-        <Route path="/photo" element={<PhotoPage />} />
-        <Route path="/links" element={<LinksPage />} />
+        <Route path="/work/:id" element={<CasePage />} />
+        <Route path="/project/:id" element={<CasePage />} />
+        <Route path="/photo" element={<PhotosPage />} />
+        <Route path="/creative" element={<Navigate to="/#logos" replace />} />
+        {/* /links is the plain file public/links/index.html: a printed QR code points there */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Lightbox key={pathname} />
     </>
   );
 }
 
-function Root() {
-  return (
-    <Router>
-      <App />
-    </Router>
-  );
+export default function App() {
+  return <BrowserRouter useTransitions={false}><Site /></BrowserRouter>;
 }
-
-export default Root;
